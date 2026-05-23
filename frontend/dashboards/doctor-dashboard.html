@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>
+DoctorBot — Clinical AI Dashboard
+</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet">
+
+<style>
+
+:root{
+
+--bg:#050816;
+--surface:#0f172a;
+--surface2:#111c34;
+--border:rgba(255,255,255,0.08);
+
+--cyan:#14b8a6;
+--cyan2:#0891b2;
+
+--rose:#ef4444;
+--amber:#f59e0b;
+--green:#22c55e;
+
+--text:#f8fafc;
+--muted:#94a3b8;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Outfit',sans-serif;
+}
+
+body{
+
+background:
+linear-gradient(
+135deg,
+#020617,
+#08111f,
+#111827
+);
+
+color:var(--text);
+
+display:flex;
+
+height:100vh;
+
+overflow:hidden;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+
+width:280px;
+
+background:
+rgba(15,23,42,0.96);
+
+border-right:
+1px solid var(--border);
+
+padding:28px 20px;
+
+display:flex;
+
+flex-direction:column;
+}
+
+.logo{
+
+margin-bottom:45px;
+}
+
+.logo h1{
+
+font-size:30px;
+
+color:#2dd4bf;
+
+margin-bottom:6px;
+}
+
+.logo p{
+
+font-size:13px;
+
+color:var(--muted);
+}
+
+.profile{
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+padding:14px;
+
+background:
+rgba(20,184,166,0.08);
+
+border:
+1px solid rgba(20,184,166,0.15);
+
+border-radius:18px;
+
+margin-bottom:35px;
+}
+
+.avatar{
+
+width:48px;
+height:48px;
+
+border-radius:50%;
+
+background:
+linear-gradient(
+135deg,
+#14b8a6,
+#0891b2
+);
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-weight:700;
+
+font-size:18px;
+}
+
+.profile h4{
+
+font-size:15px;
+}
+
+.profile p{
+
+font-size:12px;
+
+color:var(--muted);
+
+margin-top:3px;
+}
+
+.menu{
+
+display:flex;
+
+flex-direction:column;
+
+gap:12px;
+}
+
+.menu-item{
+
+padding:16px 18px;
+
+border-radius:16px;
+
+cursor:pointer;
+
+transition:0.25s;
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+font-size:15px;
+
+color:#cbd5e1;
+}
+
+.menu-item:hover{
+
+background:
+rgba(20,184,166,0.08);
+
+transform:translateX(4px);
+}
+
+.menu-item.active{
+
+background:
+linear-gradient(
+135deg,
+rgba(20,184,166,0.2),
+rgba(8,145,178,0.18)
+);
+
+border:
+1px solid rgba(20,184,166,0.2);
+
+color:white;
+}
+
+.logout{
+
+margin-top:auto;
+
+background:
+rgba(239,68,68,0.08);
+
+color:#f87171;
+
+border:
+1px solid rgba(239,68,68,0.18);
+}
+
+/* MAIN */
+
+.main{
+
+flex:1;
+
+overflow-y:auto;
+
+padding:30px;
+}
+
+/* TOPBAR */
+
+.topbar{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:28px;
+}
+
+.topbar h2{
+
+font-size:34px;
+
+font-weight:700;
+}
+
+.topbar p{
+
+margin-top:6px;
+
+color:var(--muted);
+
+font-size:14px;
+}
+
+.live{
+
+display:flex;
+
+align-items:center;
+
+gap:8px;
+
+padding:10px 16px;
+
+border-radius:999px;
+
+background:
+rgba(34,197,94,0.08);
+
+border:
+1px solid rgba(34,197,94,0.15);
+
+color:#4ade80;
+
+font-size:13px;
+}
+
+.dot{
+
+width:8px;
+height:8px;
+
+border-radius:50%;
+
+background:#4ade80;
+
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+
+0%,100%{
+opacity:1;
+}
+
+50%{
+opacity:0.4;
+}
+}
+
+/* STATS */
+
+.stats{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:18px;
+
+margin-bottom:28px;
+}
+
+.stat-card{
+
+background:
+rgba(255,255,255,0.04);
+
+border:
+1px solid var(--border);
+
+border-radius:24px;
+
+padding:24px;
+
+transition:0.25s;
+}
+
+.stat-card:hover{
+
+transform:translateY(-4px);
+
+border:
+1px solid rgba(20,184,166,0.2);
+}
+
+.stat-icon{
+
+font-size:28px;
+
+margin-bottom:12px;
+}
+
+.stat-value{
+
+font-size:34px;
+
+font-weight:700;
+}
+
+.stat-label{
+
+margin-top:6px;
+
+font-size:14px;
+
+color:var(--muted);
+}
+
+/* GRID */
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+1.2fr 0.8fr;
+
+gap:22px;
+}
+
+/* CARDS */
+
+.card{
+
+background:
+rgba(255,255,255,0.04);
+
+border:
+1px solid var(--border);
+
+border-radius:24px;
+
+padding:24px;
+
+margin-bottom:22px;
+}
+
+.card h3{
+
+font-size:22px;
+
+margin-bottom:8px;
+}
+
+.card-sub{
+
+color:var(--muted);
+
+font-size:13px;
+
+margin-bottom:20px;
+}
+
+/* ALERTS */
+
+.alert{
+
+display:flex;
+
+gap:14px;
+
+padding:16px;
+
+border-radius:18px;
+
+margin-bottom:14px;
+
+background:
+rgba(255,255,255,0.03);
+
+border-left:4px solid var(--rose);
+}
+
+.alert.medium{
+
+border-left:4px solid var(--amber);
+}
+
+.alert.low{
+
+border-left:4px solid var(--green);
+}
+
+.alert-icon{
+
+font-size:22px;
+}
+
+.alert-body h4{
+
+font-size:15px;
+
+margin-bottom:6px;
+}
+
+.alert-body p{
+
+font-size:13px;
+
+line-height:1.6;
+
+color:var(--muted);
+}
+
+.alert-time{
+
+margin-top:8px;
+
+font-size:11px;
+
+color:#64748b;
+}
+
+/* QUEUE */
+
+.patient{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:16px;
+
+background:
+rgba(255,255,255,0.03);
+
+border-radius:18px;
+
+margin-bottom:14px;
+}
+
+.patient h4{
+
+font-size:15px;
+}
+
+.patient p{
+
+font-size:13px;
+
+color:var(--muted);
+
+margin-top:4px;
+}
+
+.badge{
+
+padding:7px 14px;
+
+border-radius:999px;
+
+font-size:12px;
+
+font-weight:600;
+}
+
+.active-badge{
+
+background:
+rgba(20,184,166,0.1);
+
+color:#2dd4bf;
+}
+
+.waiting{
+
+background:
+rgba(245,158,11,0.1);
+
+color:#fbbf24;
+}
+
+.done{
+
+background:
+rgba(34,197,94,0.1);
+
+color:#4ade80;
+}
+
+/* AI */
+
+.ai-card{
+
+border-left:
+4px solid #8b5cf6;
+}
+
+.ai-preview{
+
+background:
+rgba(255,255,255,0.03);
+
+padding:16px;
+
+border-radius:16px;
+
+font-size:13px;
+
+line-height:1.7;
+
+color:var(--muted);
+
+margin:16px 0;
+}
+
+.actions{
+
+display:flex;
+
+gap:10px;
+}
+
+.btn{
+
+padding:10px 16px;
+
+border:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+font-size:13px;
+
+font-weight:600;
+
+transition:0.2s;
+}
+
+.approve{
+
+background:
+rgba(34,197,94,0.12);
+
+color:#4ade80;
+}
+
+.edit{
+
+background:
+rgba(255,255,255,0.06);
+
+color:white;
+}
+
+.reject{
+
+background:
+rgba(239,68,68,0.12);
+
+color:#f87171;
+}
+
+.btn:hover{
+
+transform:translateY(-2px);
+}
+
+/* REPORTS */
+
+.report{
+
+padding:16px;
+
+border-radius:18px;
+
+background:
+rgba(255,255,255,0.03);
+
+margin-bottom:14px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+}
+
+.report button{
+
+padding:8px 14px;
+
+border:none;
+
+border-radius:10px;
+
+background:
+linear-gradient(
+135deg,
+#14b8a6,
+#0891b2
+);
+
+color:white;
+
+cursor:pointer;
+}
+
+/* SETTINGS */
+
+.setting{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:14px 0;
+
+border-bottom:
+1px solid rgba(255,255,255,0.05);
+}
+
+.toggle{
+
+width:48px;
+
+height:26px;
+
+background:#1e293b;
+
+border-radius:999px;
+
+position:relative;
+}
+
+.toggle::after{
+
+content:'';
+
+position:absolute;
+
+width:20px;
+height:20px;
+
+background:white;
+
+border-radius:50%;
+
+top:3px;
+left:3px;
+}
+
+/* CONTENT */
+
+.content-section{
+display:none;
+}
+
+#dashboard-section{
+display:block;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+.grid{
+
+grid-template-columns:1fr;
+}
+}
+
+@media(max-width:900px){
+
+.sidebar{
+display:none;
+}
+
+.main{
+padding:20px;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+<h1>
+🩺 DoctorBot
+</h1>
+
+<p>
+Clinical AI Command Center
+</p>
+
+</div>
+
+<div class="profile">
+
+<div class="avatar">
+DR
+</div>
+
+<div>
+
+<h4>
+Dr. Arjun Sharma
+</h4>
+
+<p>
+General Physician
+</p>
+
+</div>
+
+</div>
+
+<div class="menu">
+
+<div class="menu-item active"
+onclick="showSection('dashboard', this)">
+
+🏠 Dashboard
+
+</div>
+
+<div class="menu-item"
+onclick="showSection('triage', this)">
+
+🚨 Triage Desk
+
+</div>
+
+<div class="menu-item"
+onclick="showSection('queue', this)">
+
+📋 Patient Queue
+
+</div>
+
+<div class="menu-item"
+onclick="showSection('copilot', this)">
+
+🤖 Bot Co-Pilot
+
+</div>
+
+<div class="menu-item"
+onclick="showSection('reports', this)">
+
+📄 Medical Reports
+
+</div>
+
+<div class="menu-item"
+onclick="showSection('settings', this)">
+
+⚙️ Settings
+
+</div>
+
+<div class="menu-item logout"
+onclick="logout()">
+
+🚪 Logout
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<!-- DASHBOARD -->
+
+<div id="dashboard-section"
+class="content-section">
+
+<div class="topbar">
+
+<div>
+
+<h2>
+Welcome Doctor 👋
+</h2>
+
+<p>
+AI-assisted emergency clinical monitoring system
+</p>
+
+</div>
+
+<div class="live">
+
+<div class="dot"></div>
+
+Live Monitoring Active
+
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+
+<div class="stat-icon">
+👥
+</div>
+
+<div class="stat-value">
+142
+</div>
+
+<div class="stat-label">
+Total Patients
+</div>
+
+</div>
+
+<div class="stat-card">
+
+<div class="stat-icon">
+🚨
+</div>
+
+<div class="stat-value">
+3
+</div>
+
+<div class="stat-label">
+Critical Alerts
+</div>
+
+</div>
+
+<div class="stat-card">
+
+<div class="stat-icon">
+📋
+</div>
+
+<div class="stat-value">
+7
+</div>
+
+<div class="stat-label">
+Queue Today
+</div>
+
+</div>
+
+<div class="stat-card">
+
+<div class="stat-icon">
+🤖
+</div>
+
+<div class="stat-value">
+94%
+</div>
+
+<div class="stat-label">
+AI Accuracy
+</div>
+
+</div>
+
+</div>
+
+<div class="grid">
+
+<div>
+
+<div class="card">
+
+<h3>
+🚨 Recent Alerts
+</h3>
+
+<div class="card-sub">
+AI emergency monitoring
+</div>
+
+<div class="alert">
+
+<div class="alert-icon">
+🚨
+</div>
+
+<div class="alert-body">
+
+<h4>
+Chest Pain Alert
+</h4>
+
+<p>
+AI detected abnormal cardiac symptoms requiring immediate review.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card ai-card">
+
+<h3>
+🤖 AI Summary
+</h3>
+
+<div class="card-sub">
+Today's AI-generated overview
+</div>
+
+<div class="ai-preview">
+
+DoctorBot AI analyzed 42 patient records today and identified 3 high-risk cases requiring urgent clinical attention.
+
+</div>
+
+</div>
+
+</div>
+
+<div>
+
+<div class="card">
+
+<h3>
+📋 Active Queue
+</h3>
+
+<div class="patient">
+
+<div>
+
+<h4>
+Ananya Desai
+</h4>
+
+<p>
+Migraine Consultation
+</p>
+
+</div>
+
+<div class="badge active-badge">
+
+ACTIVE
+
+</div>
+
+</div>
+
+<div class="patient">
+
+<div>
+
+<h4>
+Deepak Shah
+</h4>
+
+<p>
+Diabetes Follow-up
+</p>
+
+</div>
+
+<div class="badge waiting">
+
+WAITING
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- TRIAGE -->
+
+<div id="triage-section"
+class="content-section">
+
+<div class="card">
+
+<h3>
+🚨 Triage Desk
+</h3>
+
+<div class="card-sub">
+Immediate AI-generated emergency alerts
+</div>
+
+<div class="alert">
+
+<div class="alert-icon">
+🚨
+</div>
+
+<div class="alert-body">
+
+<h4>
+Priya Mehta — Chest Pain
+</h4>
+
+<p>
+Severe chest pain with breathing difficulty detected by AI triage system.
+</p>
+
+<div class="alert-time">
+2 mins ago
+</div>
+
+</div>
+
+</div>
+
+<div class="alert medium">
+
+<div class="alert-icon">
+⚠️
+</div>
+
+<div class="alert-body">
+
+<h4>
+Sunita Rao — High Blood Pressure
+</h4>
+
+<p>
+Blood pressure crossed emergency threshold with dizziness symptoms.
+</p>
+
+<div class="alert-time">
+18 mins ago
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- QUEUE -->
+
+<div id="queue-section"
+class="content-section">
+
+<div class="card">
+
+<h3>
+📋 Patient Queue
+</h3>
+
+<div class="card-sub">
+Today's consultation queue
+</div>
+
+<div class="patient">
+
+<div>
+
+<h4>
+Ananya Desai
+</h4>
+
+<p>
+Migraine Consultation
+</p>
+
+</div>
+
+<div class="badge active-badge">
+
+ACTIVE
+
+</div>
+
+</div>
+
+<div class="patient">
+
+<div>
+
+<h4>
+Raj Patel
+</h4>
+
+<p>
+Post-Surgical Review
+</p>
+
+</div>
+
+<div class="badge done">
+
+COMPLETED
+
+</div>
+
+</div>
+
+<div class="patient">
+
+<div>
+
+<h4>
+Deepak Shah
+</h4>
+
+<p>
+Diabetes Follow-up
+</p>
+
+</div>
+
+<div class="badge waiting">
+
+WAITING
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- COPILOT -->
+
+<div id="copilot-section"
+class="content-section">
+
+<div class="card ai-card">
+
+<h3>
+🤖 Bot Co-Pilot
+</h3>
+
+<div class="card-sub">
+AI-generated prescription draft awaiting approval
+</div>
+
+<div class="ai-preview">
+
+<strong>
+Patient:
+</strong>
+
+Ananya Desai, 38F
+
+<br><br>
+
+Diagnosis:
+Chronic migraine with recurring episodes.
+
+<br><br>
+
+Suggested prescription:
+Sumatriptan 50mg PRN and Propranolol 40mg BD.
+
+</div>
+
+<div class="actions">
+
+<button class="btn approve">
+
+✓ Approve
+
+</button>
+
+<button class="btn edit">
+
+✏ Edit
+
+</button>
+
+<button class="btn reject">
+
+✕ Reject
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- REPORTS -->
+
+<div id="reports-section"
+class="content-section">
+
+<div class="card">
+
+<h3>
+📄 Medical Reports
+</h3>
+
+<div class="card-sub">
+Recent AI-generated patient reports
+</div>
+
+<div class="report">
+
+<div>
+Blood Analysis Report
+</div>
+
+<button>
+View
+</button>
+
+</div>
+
+<div class="report">
+
+<div>
+MRI Diagnostic Summary
+</div>
+
+<button>
+View
+</button>
+
+</div>
+
+<div class="report">
+
+<div>
+Prescription History
+</div>
+
+<button>
+View
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SETTINGS -->
+
+<div id="settings-section"
+class="content-section">
+
+<div class="card">
+
+<h3>
+⚙️ Settings
+</h3>
+
+<div class="setting">
+
+<span>
+Dark Theme
+</span>
+
+<div class="toggle"></div>
+
+</div>
+
+<div class="setting">
+
+<span>
+AI Notifications
+</span>
+
+<div class="toggle"></div>
+
+</div>
+
+<div class="setting">
+
+<span>
+Emergency Alerts
+</span>
+
+<div class="toggle"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function showSection(section, element){
+
+const sections =
+document.querySelectorAll(
+'.content-section'
+);
+
+sections.forEach(sec=>{
+
+sec.style.display='none';
+
+});
+
+document.getElementById(
+section + '-section'
+).style.display='block';
+
+
+const items =
+document.querySelectorAll(
+'.menu-item'
+);
+
+items.forEach(item=>{
+
+item.classList.remove('active');
+
+});
+
+if(element){
+
+element.classList.add('active');
+}
+}
+
+function logout(){
+
+localStorage.clear();
+
+window.location.href =
+'../auth/doctor-login.html';
+}
+
+</script>
+
+</body>
+
+</html>

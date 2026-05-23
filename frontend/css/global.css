@@ -1,0 +1,68 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#050816;
+    color:white;
+}
+
+.home-container{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+h1{
+    font-size:70px;
+    color:#8b5cf6;
+    margin-bottom:20px;
+}
+
+.home-container p{
+    color:#cbd5e1;
+    margin-bottom:60px;
+    font-size:20px;
+}
+
+.role-container{
+    display:flex;
+    gap:40px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.role-card{
+    width:320px;
+    padding:40px;
+    border-radius:20px;
+    background:#111827;
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+    border:1px solid #1f2937;
+}
+
+.role-card:hover{
+    transform:translateY(-10px);
+    border:1px solid #8b5cf6;
+    box-shadow:0px 0px 25px rgba(139,92,246,0.4);
+}
+
+.role-card h2{
+    font-size:32px;
+    margin-bottom:20px;
+    color:#8b5cf6;
+}
+
+.role-card p{
+    font-size:16px;
+    line-height:1.6;
+    color:#cbd5e1;
+}
